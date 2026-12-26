@@ -30,3 +30,7 @@ All offers are in `src/data/deals.json`. Each one needs:
 | `sources` | Links that support the price and the offer |
 
 Do not add an offer without a source. Offers disappear from the site after `expires`, or at the end of `month` when `expires` is `null`. Run `npm test` after editing.
+
+## Deployment
+
+Every push to `main` runs the tests, builds the site and deploys it to https://carnomics.ca with GitHub Pages (`.github/workflows/deploy.yml`). In the repository's Settings > Pages, Source must be set to GitHub Actions.
