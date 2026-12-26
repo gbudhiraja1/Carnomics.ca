@@ -1,0 +1,29 @@
+---
+import CarShape from './CarShape.astro';
+import * as L from '../lib/deals.mjs';
+const { deal: d } = Astro.props;
+const pct = L.percentOff(d);
+---
+<article class="card" data-last={L.lastDay(d)}>
+  <div class="card-art"><CarShape type={d.category} /></div>
+  <div class="card-main">
+    <h3><a href={`/deals/${d.id}/`}>{L.title(d)}</a></h3>
+    <p class="muted">{[d.trim, d.category, d.fuel].filter(Boolean).join(', ')}</p>
+    <p class="muted small">{L.regionLabel(d)}. {d.expires ? `Ends ${L.shortDate(d.expires)}` : 'End date not given'}</p>
+  </div>
+  <div class="card-price">
+    {pct ? (
+      <>
+        <p class="tag">{Math.round(pct)}% off</p>
+        <p class="net">{L.money(L.netPrice(d))}</p>
+        <p class="muted small"><s>{L.money(d.price)}</s> save {L.money(d.cash)}</p>
+      </>
+    ) : (
+      <>
+        <p class="tag tag-rate">{d.finance.rate}% for {d.finance.months} mo</p>
+        <p class="net">{L.money(d.price)}</p>
+        <p class="muted small">{d.priceBasis === 'from' ? 'Starting price' : 'Selling price'}, financing offer</p>
+      </>
+    )}
+  </div>
+</article>

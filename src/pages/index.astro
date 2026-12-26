@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import CarShape from '../components/CarShape.astro';
+import deals from '../data/deals.json';
+import * as L from '../lib/deals.mjs';
+
+const month = deals.map((d) => d.month).sort().at(-1);
+const cash = deals.filter((d) => d.cash && d.month === month).sort(L.byDiscount);
+const zero = deals.filter((d) => d.finance?.rate === 0).sort((a, b) => a.price - b.price);
+const makes = [...new Set(deals.map((d) => d.make))].sort();
+const count = (fn) => deals.filter(fn).length;
+const lastEnd = deals.map(L.lastDay).sort().at(-1);
+---
+<Base title="Carnomics: the biggest new car discounts in Canada" description="Compare published discounts and 0% financing offers on new cars in Canada, by category, price and month.">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Find the new cars with the biggest discounts in Canada</h1>
+        <form class="search" action="/deals/" method="get">
+          <label>Category
+            <select name="category"><option value="">Any category</option>{L.CATEGORIES.map((c) => <option value={c}>{L.CATEGORY_PLURAL[c]}</option>)}</select>
+          </label>
+          <label>Make
+            <select name="make"><option value="">Any make</option>{makes.map((m) => <option>{m}</option>)}</select>
+          </label>
+          <label>Price after discount
+            <select name="price"><option value="">Any price</option>{L.PRICE_BANDS.map((b) => <option value={b.id}>{b.label}</option>)}</select>
+          </label>
+          <button type="submit">Show deals</button>
+        </form>
+      </div>
+      <ul class="signs" data-show="1">
+        {cash.map((d, i) => (
+          <li data-last={L.lastDay(d)} hidden={i > 0}>
+            <a class="sign" href={`/deals/${d.id}/`}>
+              <span class="sign-pct">{Math.round(L.percentOff(d))}% off</span>
+              <CarShape type={d.category} />
+              <span class="sign-name">{L.title(d)} {d.trim}</span>
+              <span>{L.money(L.netPrice(d))} after {L.money(d.cash)} off</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <p class="notice" data-ended-note={lastEnd} hidden>These offers have ended. New ones are being added.</p>
+
+    <section aria-labelledby="cat-h">
+      <h2 id="cat-h">Browse by category</h2>
+      <ul class="cats">
+        {L.CATEGORIES.map((c) => (
+          <li><a href={`/deals/?category=${c}`}><CarShape type={c} /><b>{L.CATEGORY_PLURAL[c]}</b><span class="muted small">{count((d) => d.category === c)} {count((d) => d.category === c) === 1 ? 'offer' : 'offers'}</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="price-h">
+      <h2 id="price-h">Browse by price after discount</h2>
+      <ul class="bands">
+        {L.PRICE_BANDS.map((b) => (
+          <li><a href={`/deals/?price=${b.id}`}><b>{b.label}</b><span class="muted small">{count((d) => L.priceBand(d) === b.id)} offers</span></a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="month" aria-labelledby="month-h">
+      <div class="head-row">
+        <h2 id="month-h">Best deals of {L.monthName(month)}</h2>
+        <a href="/deals/?type=cash">See all cash discounts</a>
+      </div>
+      <p class="lede">Ranked by the cash discount as a share of the price. The yellow part of each bar is what you save.</p>
+      <ol class="board" data-show="10">
+        {cash.map((d, i) => {
+          const pct = L.percentOff(d);
+          return (
+            <li data-last={L.lastDay(d)} hidden={i >= 10}>
+              <a href={`/deals/${d.id}/`}>
+                <span class="board-name"><b>{L.title(d)}</b> <span class="muted">{d.trim}</span></span>
+                <span class="board-pct">{Math.round(pct)}% off</span>
+                <span class="bar" aria-hidden="true"><i style={`width:${100 - pct}%`}></i><u></u></span>
+                <span class="board-net"><b>{L.money(L.netPrice(d))}</b> <s class="muted">{L.money(d.price)}</s></span>
+                <span class="board-save muted">Save {L.money(d.cash)}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+      <p data-empty hidden>No current cash discounts are listed right now.</p>
+    </section>
+
+    <section id="financing" aria-labelledby="fin-h">
+      <div class="head-row">
+        <h2 id="fin-h">0% financing, lowest price first</h2>
+        <a href="/deals/?type=finance">See all financing offers</a>
+      </div>
+      <ul class="rates" data-show="8">
+        {zero.map((d, i) => (
+          <li data-last={L.lastDay(d)} hidden={i >= 8}>
+            <a href={`/deals/${d.id}/`}>
+              <CarShape type={d.category} />
+              <span><b>{L.title(d)}</b><br /><span class="muted">{d.trim ? `${d.trim}, ` : ''}from {L.money(d.price)}</span></span>
+              <span class="term">{d.finance.months} months</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p data-empty hidden>No current 0% offers are listed right now.</p>
+    </section>
+  </div>
+</Base>

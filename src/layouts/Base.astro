@@ -1,0 +1,55 @@
+---
+import '@fontsource-variable/overpass';
+import '../styles/site.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const nav = [['/deals/', 'All deals'], ['/#month', 'Best this month'], ['/#financing', '0% financing'], ['/about/', 'About']];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="logo" href="/">Carnomics</a>
+        <nav aria-label="Main">
+          {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-foot">
+      <div class="wrap">
+        <p>Carnomics lists published offers on new cars in Canada. We do not sell cars. Offers change without notice, so confirm the price, the terms and your eligibility with a dealer before you buy.</p>
+        <p><a href="/deals/">All deals</a> <a href="/about/">How we compare</a></p>
+      </div>
+    </footer>
+    <script>
+      import { today } from '../lib/deals.mjs';
+      // Pages are built ahead of time, so ended offers are removed when the page opens.
+      const day = today();
+      for (const el of document.querySelectorAll<HTMLElement>('[data-last]')) {
+        if (el.dataset.last! < day) el.dataset.ended = '';
+      }
+      for (const list of document.querySelectorAll<HTMLElement>('[data-show]')) {
+        const live = [...list.children].filter((c) => !(c as HTMLElement).hasAttribute('data-ended')) as HTMLElement[];
+        live.forEach((el, i) => { el.hidden = i >= Number(list.dataset.show); });
+        const empty = list.parentElement?.querySelector<HTMLElement>('[data-empty]');
+        if (empty) empty.hidden = live.length > 0;
+      }
+      const banner = document.querySelector<HTMLElement>('[data-ended-note]');
+      if (banner) banner.hidden = !(banner.dataset.endedNote! < day);
+    </script>
+  </body>
+</html>
