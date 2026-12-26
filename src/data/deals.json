@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "2025-volkswagen-id-buzz-1st-edition",
+    "condition": "new",
+    "year": 2025,
+    "make": "Volkswagen",
+    "model": "ID. Buzz",
+    "trim": "1st Edition",
+    "category": "Minivan",
+    "fuel": "Electric",
+    "price": 77495,
+    "priceBasis": "msrp",
+    "cash": 21000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Applies to cash purchases or your own outside financing. The discount is smaller if you finance through Volkswagen.",
+      "2025 model year, so stock is limited."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: car deals",
+        "url": "https://www.finder.com/ca/car-loans/car-deals"
+      },
+      {
+        "label": "Volkswagen Victoria: MSRP and offer",
+        "url": "https://www.vwvictoria.com/new/2025-Volkswagen-ID._Buzz-1st_Edition.html"
+      },
+      {
+        "label": "Auto123: ID. Buzz discount",
+        "url": "https://www.auto123.com/en/news/2025-volkswagen-id-buzz-discount-canada/73253/"
+      }
+    ]
+  },
+  {
+    "id": "2025-vinfast-vf-8",
+    "condition": "new",
+    "year": 2025,
+    "make": "VinFast",
+    "model": "VF 8",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 53600,
+    "priceBasis": "msrp",
+    "cash": 14000,
+    "finance": null,
+    "regions": null,
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase. The discount is $13,000 if you finance.",
+      "2025 model year, so stock is limited."
+    ],
+    "sources": [
+      {
+        "label": "Empty Tank: EV prices and offers",
+        "url": "https://emptytank.ca/2026/12/02/cheapest-evs-in-canada-in-december-2026/"
+      }
+    ]
+  },
+  {
+    "id": "2026-fiat-500e-pop",
+    "condition": "new",
+    "year": 2026,
+    "make": "Fiat",
+    "model": "500e",
+    "trim": "Pop",
+    "category": "Hatchback",
+    "fuel": "Electric",
+    "price": 39995,
+    "priceBasis": "msrp",
+    "cash": 10000,
+    "finance": null,
+    "regions": null,
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Includes $2,000 Holiday Bonus Cash, applied after tax."
+    ],
+    "sources": [
+      {
+        "label": "Empty Tank: EV prices and offers",
+        "url": "https://emptytank.ca/2026/12/02/cheapest-evs-in-canada-in-december-2026/"
+      },
+      {
+        "label": "Drive Tesla Canada: December EV deals",
+        "url": "https://driveteslacanada.ca/news/best-ev-deals-canada-december-2026/"
+      }
+    ]
+  },
+  {
+    "id": "2026-chevrolet-silverado-1500-lt-crew-cab-4x4",
+    "condition": "new",
+    "year": 2026,
+    "make": "Chevrolet",
+    "model": "Silverado 1500",
+    "trim": "LT Crew Cab 4x4",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 66099,
+    "priceBasis": "msrp",
+    "cash": 15000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase. Only part of the discount carries over if you finance through GM.",
+      "One source says the full amount needs a 2015 or newer pickup as a trade-in. Ask the dealer."
+    ],
+    "sources": [
+      {
+        "label": "The Car Guide: year-end discounts",
+        "url": "https://www.guideautoweb.com/en/articles/84007/check-out-these-huge-year-end-discounts-on-new-vehicles/"
+      },
+      {
+        "label": "Carsmenskii: December deals",
+        "url": "https://carsmenskii.ca/journal/best-car-deals-canada-december-2026"
+      },
+      {
+        "label": "Car Deal Tracker: Silverado 1500",
+        "url": "https://cardealtracker.ca/make/Chevrolet/model/SILVERADO%201500/"
+      },
+      {
+        "label": "The Car Guide: Silverado prices",
+        "url": "https://www.guideautoweb.com/en/makes/chevrolet/silverado-1500/2026/specifications/lt-crew-cab-5.8-4x2/"
+      }
+    ]
+  },
+  {
+    "id": "2026-honda-prologue-ex",
+    "condition": "new",
+    "year": 2026,
+    "make": "Honda",
+    "model": "Prologue",
+    "trim": "EX",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 59990,
+    "priceBasis": "msrp",
+    "cash": 12000,
+    "finance": null,
+    "regions": [
+      "ON"
+    ],
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Amount confirmed for Ontario only. Other provinces may differ."
+    ],
+    "sources": [
+      {
+        "label": "Car Deal Tracker: Prologue",
+        "url": "https://cardealtracker.ca/make/Honda/model/PROLOGUE/"
+      },
+      {
+        "label": "The Car Guide: Prologue EX price",
+        "url": "https://www.guideautoweb.com/en/makes/honda/prologue/2026/specifications/ex"
+      }
+    ]
+  },
+  {
+    "id": "2026-nissan-rogue-plug-in-hybrid-platinum",
+    "condition": "new",
+    "year": 2026,
+    "make": "Nissan",
+    "model": "Rogue Plug-in Hybrid",
+    "trim": "Platinum",
+    "category": "SUV",
+    "fuel": "Plug-in hybrid",
+    "price": 58698,
+    "priceBasis": "msrp",
+    "cash": 11000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase. It usually cannot be combined with a special finance or lease rate."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: car deals",
+        "url": "https://www.finder.com/ca/car-loans/car-deals"
+      },
+      {
+        "label": "The Car Guide: year-end discounts",
+        "url": "https://www.guideautoweb.com/en/articles/84007/check-out-these-huge-year-end-discounts-on-new-vehicles/"
+      },
+      {
+        "label": "Nissan Canada: Rogue Plug-in Hybrid pricing",
+        "url": "https://canada.nissannews.com/en-CA/releases/2026-nissan-rogue-plug-in-hybrid-pricing-announced-for-canada"
+      }
+    ]
+  },
+  {
+    "id": "2026-bmw-i4-edrive40-gran-coupe",
+    "condition": "new",
+    "year": 2026,
+    "make": "BMW",
+    "model": "i4",
+    "trim": "eDrive40 Gran Coupé",
+    "category": "Sedan",
+    "fuel": "Electric",
+    "price": 68777.95,
+    "priceBasis": "with-freight",
+    "cash": 12500,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase credit.",
+      "The price shown is an all-inclusive Ontario figure, so the percentage is slightly understated."
+    ],
+    "sources": [
+      {
+        "label": "The Car Guide: year-end discounts",
+        "url": "https://www.guideautoweb.com/en/articles/84007/check-out-these-huge-year-end-discounts-on-new-vehicles/"
+      },
+      {
+        "label": "Car Deal Tracker: i4 eDrive40",
+        "url": "https://cardealtracker.ca/make/BMW/model/I4%20EDRIVE40%20GRAN%20COUP%C3%89/"
+      }
+    ]
+  },
+  {
+    "id": "2026-nissan-rogue-rock-creek",
+    "condition": "new",
+    "year": 2026,
+    "make": "Nissan",
+    "model": "Rogue",
+    "trim": "Rock Creek",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 42048,
+    "priceBasis": "msrp",
+    "cash": 7150,
+    "finance": null,
+    "regions": "national",
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Total cash purchase bonus, while supplies last."
+    ],
+    "sources": [
+      {
+        "label": "Nissan Canada: offers",
+        "url": "https://www.nissan.ca/offers.html"
+      },
+      {
+        "label": "Nissan Canada: Rogue pricing",
+        "url": "https://canada.nissannews.com/en-CA/releases/2026-nissan-rogue-pricing-announced-for-canada"
+      }
+    ]
+  },
+  {
+    "id": "2026-lucid-air-touring",
+    "condition": "new",
+    "year": 2026,
+    "make": "Lucid",
+    "model": "Air",
+    "trim": "Touring",
+    "category": "Sedan",
+    "fuel": "Electric",
+    "price": 112800,
+    "priceBasis": "msrp",
+    "cash": 17500,
+    "finance": null,
+    "regions": "national",
+    "expires": "2026-12-31",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase incentive. 0% for 72 months is offered instead."
+    ],
+    "sources": [
+      {
+        "label": "Carsmenskii: incentives tracker",
+        "url": "https://carsmenskii.ca/incentives/"
+      },
+      {
+        "label": "Drive Tesla Canada: December EV deals",
+        "url": "https://driveteslacanada.ca/news/best-ev-deals-canada-december-2026/"
+      }
+    ]
+  },
+  {
+    "id": "2026-lucid-air-pure",
+    "condition": "new",
+    "year": 2026,
+    "make": "Lucid",
+    "model": "Air",
+    "trim": "Pure",
+    "category": "Sedan",
+    "fuel": "Electric",
+    "price": 99900,
+    "priceBasis": "msrp",
+    "cash": 10000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2026-12-31",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase incentive. 0% for 72 months is offered instead."
+    ],
+    "sources": [
+      {
+        "label": "Carsmenskii: incentives tracker",
+        "url": "https://carsmenskii.ca/incentives/"
+      }
+    ]
+  },
+  {
+    "id": "2026-jeep-compass-limited",
+    "condition": "new",
+    "year": 2026,
+    "make": "Jeep",
+    "model": "Compass",
+    "trim": "Limited",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 48800,
+    "priceBasis": "msrp",
+    "cash": 7500,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Applied before tax. Cannot be combined with special finance or lease rates.",
+      "Sport, North and Altitude trims get less."
+    ],
+    "sources": [
+      {
+        "label": "Kollbec Gatineau: Stellantis offers",
+        "url": "https://www.kollbecgatineau.com/en/manufacturers-offers"
+      },
+      {
+        "label": "The Car Guide: Compass prices",
+        "url": "https://www.guideautoweb.com/en/makes/jeep/compass/2026/specifications/sport"
+      }
+    ]
+  },
+  {
+    "id": "2026-volvo-ec40-core",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volvo",
+    "model": "EC40",
+    "trim": "Core",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 63600,
+    "priceBasis": "msrp",
+    "cash": 9000,
+    "finance": null,
+    "regions": null,
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "“Up to” amount for cash purchases. Sources do not say which trims get the full discount."
+    ],
+    "sources": [
+      {
+        "label": "The Car Guide: year-end discounts",
+        "url": "https://www.guideautoweb.com/en/articles/84007/check-out-these-huge-year-end-discounts-on-new-vehicles/"
+      },
+      {
+        "label": "AutoTrader.ca: EC40 prices",
+        "url": "https://www.autotrader.ca/research/volvo/ec40/2026/"
+      }
+    ]
+  },
+  {
+    "id": "2026-volvo-ex40-core",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volvo",
+    "model": "EX40",
+    "trim": "Core",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 63600,
+    "priceBasis": "msrp",
+    "cash": 7000,
+    "finance": null,
+    "regions": null,
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "“Up to” amount for cash purchases. Sources do not say which trims get the full discount."
+    ],
+    "sources": [
+      {
+        "label": "The Car Guide: year-end discounts",
+        "url": "https://www.guideautoweb.com/en/articles/84007/check-out-these-huge-year-end-discounts-on-new-vehicles/"
+      },
+      {
+        "label": "AutoTrader.ca: EX40 prices",
+        "url": "https://www.autotrader.ca/research/volvo/ex40/2026/"
+      }
+    ]
+  },
+  {
+    "id": "2026-bmw-ix-xdrive60",
+    "condition": "new",
+    "year": 2026,
+    "make": "BMW",
+    "model": "iX",
+    "trim": "xDrive60",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 94900,
+    "priceBasis": "msrp",
+    "cash": 12500,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase credit."
+    ],
+    "sources": [
+      {
+        "label": "Car Deal Tracker: December 2026",
+        "url": "https://cardealtracker.ca/deals/2026/12/"
+      },
+      {
+        "label": "Carsmenskii: incentives tracker",
+        "url": "https://carsmenskii.ca/incentives/"
+      },
+      {
+        "label": "BMW Canada: iX pricing",
+        "url": "https://www.press.bmwgroup.com/canada/article/detail/T0447768EN/the-new-2026-bmw-ix"
+      }
+    ]
+  },
+  {
+    "id": "2026-dodge-durango-gt-hemi-v8-plus",
+    "condition": "new",
+    "year": 2026,
+    "make": "Dodge",
+    "model": "Durango",
+    "trim": "GT HEMI V8 Plus",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 75895,
+    "priceBasis": "msrp",
+    "cash": 10000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash purchase. GT and GT Plus get $8,500."
+    ],
+    "sources": [
+      {
+        "label": "Dodge Canada: Durango",
+        "url": "https://www.dodge.ca/en/durango"
+      },
+      {
+        "label": "Islington Chrysler: MSRP",
+        "url": "https://www.islingtonchrysler.ca/new/2026-Dodge-Durango-GT_HEMI_V8_Plus.html"
+      }
+    ]
+  },
+  {
+    "id": "2027-chevrolet-equinox-ev-lt",
+    "condition": "new",
+    "year": 2027,
+    "make": "Chevrolet",
+    "model": "Equinox EV",
+    "trim": "LT",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 46299,
+    "priceBasis": "msrp",
+    "cash": 6000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2026-12-31",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "GM discount only. The federal EV rebate is separate and not counted here.",
+      "Vehicle must be delivered by the end date."
+    ],
+    "sources": [
+      {
+        "label": "Empty Tank: EV prices and offers",
+        "url": "https://emptytank.ca/2026/12/02/cheapest-evs-in-canada-in-december-2026/"
+      },
+      {
+        "label": "Carsmenskii: December deals",
+        "url": "https://carsmenskii.ca/journal/best-car-deals-canada-december-2026"
+      }
+    ]
+  },
+  {
+    "id": "2026-ram-1500-limited-crew-cab-4x4",
+    "condition": "new",
+    "year": 2026,
+    "make": "Ram",
+    "model": "1500",
+    "trim": "Limited Crew Cab 4x4",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 96045,
+    "priceBasis": "msrp",
+    "cash": 11500,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "$11,500 is open to everyone. Current owners of a Chrysler, Dodge, Jeep, Ram or Fiat can get $1,500 more.",
+      "Applied before tax. Cannot be combined with special finance or lease rates."
+    ],
+    "sources": [
+      {
+        "label": "Kollbec Gatineau: Stellantis offers",
+        "url": "https://www.kollbecgatineau.com/en/manufacturers-offers"
+      },
+      {
+        "label": "Ottawa Chrysler: MSRP",
+        "url": "https://www.ottawachryslerjeepdodge.com/new/2026-Ram-1500-Limited.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-dodge-charger-scat-pack-2-door",
+    "condition": "new",
+    "year": 2026,
+    "make": "Dodge",
+    "model": "Charger",
+    "trim": "Scat Pack 2-door",
+    "category": "Coupe",
+    "fuel": "Gas",
+    "price": 72390,
+    "priceBasis": "with-freight",
+    "cash": 8500,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "$6,500 is applied before tax and $2,000 after tax.",
+      "The price shown includes freight and PDI."
+    ],
+    "sources": [
+      {
+        "label": "Kollbec Gatineau: Stellantis offers",
+        "url": "https://www.kollbecgatineau.com/en/manufacturers-offers"
+      },
+      {
+        "label": "Niagara Chrysler: price",
+        "url": "https://www.niagarachrysler.ca/new/compare/2026-Dodge-Charger-Scat_Pack-vs-2026-Dodge-Durango-GT_HEMI_V8_Plus.html"
+      }
+    ]
+  },
+  {
+    "id": "2026-toyota-bz-woodland-awd",
+    "condition": "new",
+    "year": 2026,
+    "make": "Toyota",
+    "model": "bZ Woodland",
+    "trim": "AWD",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 59900,
+    "priceBasis": "msrp",
+    "cash": 7000,
+    "finance": null,
+    "regions": null,
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Cash discount. Does not qualify for the federal EV rebate."
+    ],
+    "sources": [
+      {
+        "label": "The Car Guide: year-end discounts",
+        "url": "https://www.guideautoweb.com/en/articles/84007/check-out-these-huge-year-end-discounts-on-new-vehicles/"
+      },
+      {
+        "label": "Auto123: bZ Woodland pricing",
+        "url": "https://www.auto123.com/en/news/2026-toyota-bz-woodland-pricing-canada/73678"
+      }
+    ]
+  },
+  {
+    "id": "2026-nissan-armada-pro-4x",
+    "condition": "new",
+    "year": 2026,
+    "make": "Nissan",
+    "model": "Armada",
+    "trim": "PRO-4X",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 99222,
+    "priceBasis": "with-freight",
+    "cash": 11150,
+    "finance": null,
+    "regions": [
+      "ON",
+      "AB",
+      "MB",
+      "SK"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "The discount is $11,000 in other provinces.",
+      "The price shown is a “starting from” figure that appears to include freight."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: car deals",
+        "url": "https://www.finder.com/ca/car-loans/car-deals"
+      },
+      {
+        "label": "Car Deal Tracker: Armada",
+        "url": "https://cardealtracker.ca/make/Nissan/model/ARMADA/"
+      }
+    ]
+  },
+  {
+    "id": "2026-kia-niro-ev-wind",
+    "condition": "new",
+    "year": 2026,
+    "make": "Kia",
+    "model": "Niro EV",
+    "trim": "Wind",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 45595,
+    "priceBasis": "msrp",
+    "cash": 4000,
+    "finance": null,
+    "regions": [
+      "ON"
+    ],
+    "expires": "2027-01-01",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Applied after tax. Drive Tesla Canada reports $5,000 in Western Canada.",
+      "Vehicle must be delivered by the end date."
+    ],
+    "sources": [
+      {
+        "label": "Empty Tank: EV prices and offers",
+        "url": "https://emptytank.ca/2026/12/02/cheapest-evs-in-canada-in-december-2026/"
+      },
+      {
+        "label": "Drive Tesla Canada: December EV deals",
+        "url": "https://driveteslacanada.ca/news/best-ev-deals-canada-december-2026/"
+      }
+    ]
+  },
+  {
+    "id": "2026-mazda-mx-5-gs",
+    "condition": "new",
+    "year": 2026,
+    "make": "Mazda",
+    "model": "MX-5",
+    "trim": "GS",
+    "category": "Convertible",
+    "fuel": "Gas",
+    "price": 37895,
+    "priceBasis": "with-freight",
+    "cash": 3000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "The price shown includes freight and PDI, at a Quebec dealer."
+    ],
+    "sources": [
+      {
+        "label": "GenX Mazda: price",
+        "url": "https://www.genxautos.com/new/2026-Mazda-Mx_5.html"
+      },
+      {
+        "label": "Gyro Mazda: December offers",
+        "url": "https://www.gyromazda.ca/special-offers/sales/"
+      }
+    ]
+  },
+  {
+    "id": "2026-chevrolet-corvette-z06",
+    "condition": "new",
+    "year": 2026,
+    "make": "Chevrolet",
+    "model": "Corvette",
+    "trim": "Z06",
+    "category": "Coupe",
+    "fuel": "Gas",
+    "price": 174057,
+    "priceBasis": "from",
+    "cash": 10000,
+    "finance": null,
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "0% for 60 months is also listed. Ask whether the two can be combined."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: car deals",
+        "url": "https://www.finder.com/ca/car-loans/car-deals"
+      },
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-nissan-sentra-sv",
+    "condition": "new",
+    "year": 2026,
+    "make": "Nissan",
+    "model": "Sentra",
+    "trim": "SV",
+    "category": "Sedan",
+    "fuel": "Gas",
+    "price": 27268,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 36
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-hyundai-elantra-essential",
+    "condition": "new",
+    "year": 2026,
+    "make": "Hyundai",
+    "model": "Elantra",
+    "trim": "Essential",
+    "category": "Sedan",
+    "fuel": "Gas",
+    "price": 29093,
+    "priceBasis": "with-freight",
+    "cash": null,
+    "finance": {
+      "rate": 2.49,
+      "months": 84
+    },
+    "regions": [
+      "ON"
+    ],
+    "expires": null,
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "The rate includes a 0.5% reduction for qualifying customers. A $500 bonus is also listed."
+    ],
+    "sources": [
+      {
+        "label": "Car Deal Tracker: Elantra",
+        "url": "https://cardealtracker.ca/make/Hyundai/model/ELANTRA/"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-jetta",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Jetta",
+    "trim": "",
+    "category": "Sedan",
+    "fuel": "Gas",
+    "price": 30015,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-taos",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Taos",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 33240,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 24
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-tiguan",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Tiguan",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 40165,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-golf-gti",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Golf GTI",
+    "trim": "",
+    "category": "Hatchback",
+    "fuel": "Gas",
+    "price": 40315,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 24
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-golf-r",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Golf R",
+    "trim": "",
+    "category": "Hatchback",
+    "fuel": "Gas",
+    "price": 53015,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 24
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2027-chevrolet-bolt",
+    "condition": "new",
+    "year": 2027,
+    "make": "Chevrolet",
+    "model": "Bolt",
+    "trim": "",
+    "category": "Hatchback",
+    "fuel": "Electric",
+    "price": 43443,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-nissan-rogue-platinum",
+    "condition": "new",
+    "year": 2026,
+    "make": "Nissan",
+    "model": "Rogue",
+    "trim": "Platinum",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 46648,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 72
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2025-volkswagen-id-4",
+    "condition": "new",
+    "year": 2025,
+    "make": "Volkswagen",
+    "model": "ID.4",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 46665,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-buick-envision",
+    "condition": "new",
+    "year": 2026,
+    "make": "Buick",
+    "model": "Envision",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 49443,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-chevrolet-silverado-1500-custom-crew-cab",
+    "condition": "new",
+    "year": 2026,
+    "make": "Chevrolet",
+    "model": "Silverado 1500",
+    "trim": "Custom Crew Cab",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 52543,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "The price is the lowest listed for the model, not for this trim. A larger cash discount is offered on the LT instead."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-atlas-cross-sport",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Atlas Cross Sport",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 53315,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-gmc-sierra-1500",
+    "condition": "new",
+    "year": 2026,
+    "make": "GMC",
+    "model": "Sierra 1500",
+    "trim": "",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 53543,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "A cash credit of up to $12,000 is offered instead of the 0% rate. Trims are not stated."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      },
+      {
+        "label": "Car Deal Tracker: Sierra 1500",
+        "url": "https://cardealtracker.ca/make/GMC/model/SIERRA%201500/"
+      }
+    ]
+  },
+  {
+    "id": "2026-volkswagen-atlas",
+    "condition": "new",
+    "year": 2026,
+    "make": "Volkswagen",
+    "model": "Atlas",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 54415,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-cadillac-xt5",
+    "condition": "new",
+    "year": 2026,
+    "make": "Cadillac",
+    "model": "XT5",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 54943,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-chevrolet-blazer-ev",
+    "condition": "new",
+    "year": 2026,
+    "make": "Chevrolet",
+    "model": "Blazer EV",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 59143,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Finder lists an effective rate of 3%, because you give up a cash discount."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2027-cadillac-optiq",
+    "condition": "new",
+    "year": 2027,
+    "make": "Cadillac",
+    "model": "OPTIQ",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 61543,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 72
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-cadillac-ct5",
+    "condition": "new",
+    "year": 2026,
+    "make": "Cadillac",
+    "model": "CT5",
+    "trim": "",
+    "category": "Sedan",
+    "fuel": "Gas",
+    "price": 62343,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-chevrolet-silverado-hd",
+    "condition": "new",
+    "year": 2026,
+    "make": "Chevrolet",
+    "model": "Silverado HD",
+    "trim": "",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 68043,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2026-ram-1500-big-horn-crew-cab-4x4",
+    "condition": "new",
+    "year": 2026,
+    "make": "Ram",
+    "model": "1500",
+    "trim": "Big Horn Crew Cab 4x4",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 69390,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Trucks as equipped at dealers can cost much more than this starting price. One dealer lists $81,589."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      },
+      {
+        "label": "Kollbec Gatineau: Stellantis offers",
+        "url": "https://www.kollbecgatineau.com/en/manufacturers-offers"
+      }
+    ]
+  },
+  {
+    "id": "2026-gmc-sierra-hd",
+    "condition": "new",
+    "year": 2026,
+    "make": "GMC",
+    "model": "Sierra HD",
+    "trim": "",
+    "category": "Truck",
+    "fuel": "Gas",
+    "price": 70343,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": [
+      "ON",
+      "NS",
+      "NL",
+      "PE",
+      "NB"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2027-cadillac-lyriq",
+    "condition": "new",
+    "year": 2027,
+    "make": "Cadillac",
+    "model": "LYRIQ",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 74843,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2027-chrysler-pacifica-pinnacle-awd",
+    "condition": "new",
+    "year": 2027,
+    "make": "Chrysler",
+    "model": "Pacifica",
+    "trim": "Pinnacle AWD",
+    "category": "Minivan",
+    "fuel": "Gas",
+    "price": 74914,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 36
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      },
+      {
+        "label": "Kollbec Gatineau: Stellantis offers",
+        "url": "https://www.kollbecgatineau.com/en/manufacturers-offers"
+      }
+    ]
+  },
+  {
+    "id": "2026-jeep-wrangler-4-door-rubicon",
+    "condition": "new",
+    "year": 2026,
+    "make": "Jeep",
+    "model": "Wrangler",
+    "trim": "4-Door Rubicon",
+    "category": "SUV",
+    "fuel": "Gas",
+    "price": 77294,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 84
+    },
+    "regions": "national",
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Current owners of a Chrysler, Dodge, Jeep, Ram or Fiat can also get $1,500 loyalty cash."
+    ],
+    "sources": [
+      {
+        "label": "Kollbec Gatineau: Stellantis offers",
+        "url": "https://www.kollbecgatineau.com/en/manufacturers-offers"
+      }
+    ]
+  },
+  {
+    "id": "2026-chevrolet-corvette-stingray",
+    "condition": "new",
+    "year": 2026,
+    "make": "Chevrolet",
+    "model": "Corvette",
+    "trim": "Stingray",
+    "category": "Coupe",
+    "fuel": "Gas",
+    "price": 93543,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 60
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [
+      "Finder lists an effective rate of 3.2%, because you give up a cash discount."
+    ],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  },
+  {
+    "id": "2027-cadillac-vistiq",
+    "condition": "new",
+    "year": 2027,
+    "make": "Cadillac",
+    "model": "VISTIQ",
+    "trim": "",
+    "category": "SUV",
+    "fuel": "Electric",
+    "price": 97243,
+    "priceBasis": "from",
+    "cash": null,
+    "finance": {
+      "rate": 0,
+      "months": 72
+    },
+    "regions": [
+      "ON",
+      "BC",
+      "AB",
+      "MB",
+      "SK",
+      "NS",
+      "NB",
+      "NL",
+      "PE"
+    ],
+    "expires": "2027-01-04",
+    "month": "2026-12",
+    "checked": "2026-12-26",
+    "terms": [],
+    "sources": [
+      {
+        "label": "Finder Canada: 0% financing",
+        "url": "https://www.finder.com/ca/car-loans/0-car-loans"
+      }
+    ]
+  }
+]

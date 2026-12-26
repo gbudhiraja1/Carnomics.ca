@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import CarShape from '../../components/CarShape.astro';
+import DealCard from '../../components/DealCard.astro';
+import deals from '../../data/deals.json';
+import * as L from '../../lib/deals.mjs';
+export function getStaticPaths() {
+  return deals.map((deal) => ({ params: { id: deal.id }, props: { deal } }));
+}
+const { deal: d } = Astro.props;
+const pct = L.percentOff(d);
+const name = [L.title(d), d.trim].filter(Boolean).join(' ');
+const similar = deals.filter((o) => o.category === d.category && o.id !== d.id)
+  .sort((a, b) => Math.abs(L.netPrice(a) - L.netPrice(d)) - Math.abs(L.netPrice(b) - L.netPrice(d)));
+const offer = pct ? `${L.money(d.cash)} off` : `${d.finance.rate}% financing for ${d.finance.months} months`;
+---
+<Base title={`${name}: ${offer} | Carnomics`} description={`${offer} on a new ${name} in Canada. Terms, end date and sources.`}>
+  <article class="wrap detail">
+    <p><a href="/deals/">All deals</a> / <a href={`/deals/?category=${d.category}`}>{L.CATEGORY_PLURAL[d.category]}</a></p>
+    <p class="notice" data-ended-note={L.lastDay(d)} hidden>This offer has ended.</p>
+    <div class="detail-grid">
+      <div>
+        <h1>{name}</h1>
+        <div class="detail-art"><CarShape type={d.category} /></div>
+        <p class="muted small">Drawing of a typical {d.category === 'SUV' ? 'SUV' : d.category.toLowerCase()}, not this model.</p>
+      </div>
+      <div>
+        <p class="tag tag-big">{pct ? `${pct.toFixed(1)}% off` : `${d.finance.rate}% for ${d.finance.months} months`}</p>
+        <table class="sum">
+          <tbody>
+            <tr><th scope="row">{L.PRICE_BASIS[d.priceBasis]}</th><td>{L.money(d.price)}</td></tr>
+            {d.cash && <tr><th scope="row">Cash discount</th><td>−{L.money(d.cash)}</td></tr>}
+            {d.cash && <tr class="total"><th scope="row">Price after discount</th><td>{L.money(L.netPrice(d))}</td></tr>}
+          </tbody>
+        </table>
+        <dl>
+          <dt>Where</dt><dd>{L.regionLabel(d)}</dd>
+          <dt>Ends</dt><dd>{d.expires ? L.longDate(d.expires) : 'Not stated. Ask the dealer.'}</dd>
+          <dt>Fuel</dt><dd>{d.fuel}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <section>
+        <h2>Terms to check</h2>
+        <ul class="plain-list">
+          {d.terms.map((t) => <li>{t}</li>)}
+          <li>{d.priceBasis === 'with-freight' ? 'Tax and dealer fees are extra.' : 'Freight, PDI, tax and dealer fees may be extra.'}</li>
+          {!d.cash && <li>Financing is subject to credit approval.</li>}
+        </ul>
+      </section>
+      <section>
+        <h2>Sources</h2>
+        <ul class="plain-list">{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
+        <p class="muted small">Checked {L.longDate(d.checked)}.</p>
+      </section>
+    </div>
+    {similar.length > 0 && (
+      <section>
+        <h2>Other {d.category === 'SUV' ? 'SUVs' : L.CATEGORY_PLURAL[d.category].toLowerCase()} near this price</h2>
+        <ul class="cards" data-show="3">{similar.slice(0, 12).map((o, i) => <li data-last={L.lastDay(o)} hidden={i > 2}><DealCard deal={o} /></li>)}</ul>
+      </section>
+    )}
+  </article>
+</Base>

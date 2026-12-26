@@ -1,0 +1,47 @@
+---
+// Original side-profile drawings, one per body type. Not tied to any real model.
+interface Props { type: string }
+const { type } = Astro.props;
+const shapes: Record<string, { body: string; glass: string[]; wheels: [number, number]; r: number }> = {
+  SUV: {
+    body: 'M12 66V24c0-8 4-13 12-13h92c6 0 10 2 14 6l17 18 34 4c6 1 10 5 10 11v16c0 3-2 5-5 5H15c-3 0-5-2-5-5Z',
+    glass: ['M21 35V24c0-3 2-5 5-5h16v16Z', 'M48 19h32v16H48Z', 'M86 19h28c4 0 6 1 9 4l11 12H86Z'], wheels: [48, 156], r: 15,
+  },
+  Truck: {
+    body: 'M6 66V40c0-2 1-3 3-3h75V18c0-4 3-6 6-6h34c4 0 7 2 9 5l13 18 40 5c5 1 8 4 8 9v17c0 3-2 5-5 5H11c-3 0-5-2-5-5Z',
+    glass: ['M92 34V21c0-1 1-2 2-2h10v15Z', 'M110 19h13c2 0 4 1 5 3l9 13-27-1Z'], wheels: [44, 160], r: 15,
+  },
+  Sedan: {
+    body: 'M6 64V50c0-4 3-7 7-8l28-4 20-14c5-4 10-5 16-5h30c6 0 11 2 16 5l22 15 38 5c6 1 11 5 11 11v9c0 3-2 5-5 5H11c-3 0-5-2-5-5Z',
+    glass: ['M53 38 66 28c4-3 8-4 12-4h10v14Z', 'M94 24h13c5 0 9 1 13 4l15 11-41-1Z'], wheels: [44, 156], r: 14,
+  },
+  Hatchback: {
+    body: 'M20 64V44c0-4 1-7 4-10l11-13c3-4 7-5 12-5h50c6 0 11 2 15 5l22 17 32 5c6 1 10 5 10 11v10c0 3-2 5-5 5H25c-3 0-5-2-5-5Z',
+    glass: ['M37 36 46 24c1-2 3-2 5-2h24v14Z', 'M81 22h15c4 0 8 1 11 4l15 11-41-1Z'], wheels: [54, 146], r: 14,
+  },
+  Coupe: {
+    body: 'M4 63V50c0-5 3-8 8-9l28-4 24-12c7-4 13-5 20-5h14c8 0 14 2 20 6l20 13 45 6c6 1 11 5 11 10v8c0 3-2 5-5 5H9c-3 0-5-2-5-5Z',
+    glass: ['M60 38 72 30c5-3 10-4 16-4h9c6 0 10 1 15 4l13 9Z'], wheels: [44, 156], r: 14.5,
+  },
+  Minivan: {
+    body: 'M8 66V28c0-8 5-13 13-14l20-2h66c7 0 12 2 17 6l26 21 32 6c6 1 10 5 10 11v10c0 3-2 5-5 5H13c-3 0-5-2-5-5Z',
+    glass: ['M18 35v-9c0-3 2-5 5-5h27v14Z', 'M56 21h28v14H56Z', 'M90 21h16c5 0 8 1 12 4l14 11-42-1Z'], wheels: [46, 154], r: 14,
+  },
+  Convertible: {
+    body: 'M4 63V50c0-5 3-8 8-9l40-3h46l18-15 5 2-9 14 60 6c6 1 11 5 11 10v8c0 3-2 5-5 5H9c-3 0-5-2-5-5Z',
+    glass: [], wheels: [44, 156], r: 14.5,
+  },
+};
+const s = shapes[type] ?? shapes.SUV;
+---
+<svg class="car" viewBox="0 0 200 88" aria-hidden="true">
+  <path class="car-body" d={s.body} />
+  {s.glass.map((d) => <path class="car-glass" d={d} />)}
+  {s.wheels.map((x) => (
+    <g>
+      <circle class="car-arch" cx={x} cy="69" r={s.r + 3} />
+      <circle class="car-tire" cx={x} cy="69" r={s.r} />
+      <circle class="car-hub" cx={x} cy="69" r={s.r * 0.5} />
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import DealCard from '../../components/DealCard.astro';
+import deals from '../../data/deals.json';
+import * as L from '../../lib/deals.mjs';
+const sorted = [...deals].sort(L.byDiscount);
+const uniq = (k) => [...new Set(deals.map((d) => d[k]))].sort();
+const selects = [
+  ['category', 'Category', 'Any category', L.CATEGORIES.map((c) => [c, L.CATEGORY_PLURAL[c]])],
+  ['price', 'Price after discount', 'Any price', L.PRICE_BANDS.map((b) => [b.id, b.label])],
+  ['type', 'Offer type', 'Any offer', [['cash', 'Cash discount'], ['finance', 'Low-rate financing']]],
+  ['make', 'Make', 'Any make', uniq('make').map((m) => [m, m])],
+  ['fuel', 'Fuel', 'Any fuel', uniq('fuel').map((m) => [m, m])],
+  ['province', 'Province', 'All of Canada', Object.entries(L.PROVINCES)],
+];
+---
+<Base title="New car deals in Canada | Carnomics" description="Filter new car discounts and financing offers in Canada by category, price, make, fuel and province.">
+  <div class="wrap listing">
+    <h1>New car deals</h1>
+    <details class="filters" open>
+      <summary>Filters</summary>
+      <form id="filters">
+        <label>Search<input type="search" name="q" placeholder="Make or model" autocomplete="off" /></label>
+        {selects.map(([name, label, any, opts]) => (
+          <label>{label}
+            <select name={name}><option value="">{any}</option>{opts.map(([v, t]) => <option value={v}>{t}</option>)}</select>
+          </label>
+        ))}
+        <button type="reset" class="plain">Clear filters</button>
+      </form>
+    </details>
+    <section aria-label="Results">
+      <div class="head-row">
+        <p id="count" aria-live="polite">{sorted.length} offers</p>
+        <label class="sort">Sort by
+          <select id="sort" form="filters" name="sort">
+            <option value="">Biggest % off</option>
+            <option value="saving">Biggest $ off</option>
+            <option value="low">Lowest price</option>
+            <option value="ending">Ending soonest</option>
+          </select>
+        </label>
+      </div>
+      <ul class="cards" id="cards">
+        {sorted.map((d) => (
+          <li
+            data-category={d.category} data-price={L.priceBand(d)} data-type={d.cash ? 'cash' : 'finance'}
+            data-make={d.make} data-fuel={d.fuel}
+            data-provinces={!d.regions || d.regions === 'national' ? 'all' : d.regions.join(' ')}
+            data-text={`${L.title(d)} ${d.trim}`.toLowerCase()}
+            data-saving={d.cash ?? 0} data-net={L.netPrice(d)} data-last={L.lastDay(d)}
+          ><DealCard deal={d} /></li>
+        ))}
+      </ul>
+      <div id="none" class="none" hidden>
+        <p>No current offers match these filters.</p>
+        <button type="reset" form="filters" class="plain">Clear filters</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    import { today } from '../../lib/deals.mjs';
+    const form = document.querySelector<HTMLFormElement>('#filters')!;
+    const list = document.querySelector<HTMLElement>('#cards')!;
+    const items = [...list.children] as HTMLElement[];
+    const day = today();
+    const params = new URLSearchParams(location.search);
+    for (const [k, v] of params) {
+      const field = form.elements.namedItem(k) as HTMLSelectElement | null;
+      if (field) {
+        field.value = v;
+        if (field.selectedIndex === -1) field.value = '';
+      }
+    }
+    if (matchMedia('(max-width: 800px)').matches) document.querySelector('details.filters')!.removeAttribute('open');
+
+    function apply() {
+      const f = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const el of items) {
+        const d = el.dataset as Record<string, string>;
+        const ok = d.last >= day
+          && ['category', 'price', 'type', 'make', 'fuel'].every((k) => !f[k] || d[k] === f[k])
+          && (!f.province || d.provinces === 'all' || d.provinces.split(' ').includes(f.province))
+          && words.every((w) => d.text.includes(w));
+        el.hidden = !ok;
+        if (ok) shown++;
+      }
+      const num = (el: HTMLElement, k: string) => Number(el.dataset[k]);
+      const order: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        saving: (a, b) => num(b, 'saving') - num(a, 'saving'),
+        low: (a, b) => num(a, 'net') - num(b, 'net'),
+        ending: (a, b) => a.dataset.last!.localeCompare(b.dataset.last!),
+      };
+      list.append(...(order[f.sort] ? [...items].sort(order[f.sort]) : items));
+      document.querySelector('#count')!.textContent = `${shown} ${shown === 1 ? 'offer' : 'offers'}`;
+      document.querySelector<HTMLElement>('#none')!.hidden = shown > 0;
+      const q = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
+      history.replaceState(null, '', q ? `?${q}` : location.pathname);
+    }
+    form.addEventListener('input', apply);
+    // The sort menu belongs to the form but sits outside it, so its events do not bubble there.
+    document.querySelector('#sort')!.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+    form.addEventListener('reset', () => setTimeout(apply));
+    apply();
+  </script>
+</Base>
