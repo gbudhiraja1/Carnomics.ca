@@ -4,7 +4,7 @@ import '../styles/site.css';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
-const nav = [['/deals/', 'All deals'], ['/#month', 'Best this month'], ['/#financing', '0% financing'], ['/about/', 'About']];
+const nav = [['/deals/', 'All deals'], ['/cars/', 'Compare cars'], ['/#month', 'Best this month'], ['/#financing', '0% financing'], ['/about/', 'About']];
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -34,7 +34,7 @@ const nav = [['/deals/', 'All deals'], ['/#month', 'Best this month'], ['/#finan
     <footer class="site-foot">
       <div class="wrap">
         <p>Carnomics lists published offers on new cars in Canada. We do not sell cars. Offers change without notice, so confirm the price, the terms and your eligibility with a dealer before you buy.</p>
-        <p><a href="/deals/">All deals</a> <a href="/about/">How we compare</a></p>
+        <p><a href="/deals/">All deals</a> <a href="/cars/">Compare cars</a> <a href="/about/">How we compare</a></p>
       </div>
     </footer>
     <script>

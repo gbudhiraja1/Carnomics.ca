@@ -31,6 +31,16 @@ All offers are in `src/data/deals.json`. Each one needs:
 
 Do not add an offer without a source. Offers disappear from the site after `expires`, or at the end of `month` when `expires` is `null`. Run `npm test` after editing.
 
+## Compare cars page
+
+`/cars/` (`src/pages/cars.astro`) shows live data from the Carnomics app, a separate service on Google Cloud Run. That app also serves `/upload`, where new Excel files are loaded. `firebase.json` sends `/api/**` and `/upload` to it, and everything else comes from this repository. In `npm run dev`, `/cars/` opens without data because `/api` is not available there.
+
 ## Deployment
 
-Every push to `main` runs the tests, builds the site and deploys it to https://carnomics.ca with GitHub Pages (`.github/workflows/deploy.yml`). In the repository's Settings > Pages, Source must be set to GitHub Actions.
+https://carnomics.ca is served by Firebase Hosting in the Google Cloud project `carnomics-canada`. To publish what is on `main`, run this in [Cloud Shell](https://shell.cloud.google.com):
+
+```sh
+rm -rf carnomics-site && git clone --depth 1 https://github.com/gbudhiraja1/carnomics.ca carnomics-site && bash carnomics-site/publish.sh
+```
+
+Pushing to `main` also builds a copy on GitHub Pages (`.github/workflows/deploy.yml`), but the domain no longer points there, so a push alone does not change carnomics.ca.
