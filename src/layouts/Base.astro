@@ -14,15 +14,17 @@ const nav = [['/deals/', 'All deals'], ['/#month', 'Best this month'], ['/#finan
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(path, Astro.site)} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/share.png', Astro.site)} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-head">
       <div class="wrap">
-        <a class="logo" href="/">Carnomics</a>
+        <a class="logo" href="/"><img src="/logo.webp" alt="Carnomics.ca" width="640" height="228" /></a>
         <nav aria-label="Main">
           {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
         </nav>
