@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "public": "dist",
+    "rewrites": [
+      { "source": "/api/**", "run": { "serviceId": "carnomics", "region": "northamerica-northeast1" } },
+      { "source": "/upload", "run": { "serviceId": "carnomics", "region": "northamerica-northeast1" } }
+    ]
+  }
+}

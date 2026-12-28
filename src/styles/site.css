@@ -52,6 +52,8 @@ button.plain:hover { background: var(--wash); }
 .hero { background: var(--road); color: #fff; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; padding-block: 3.5rem; }
 .search { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: end; }
+.hero-link { margin-top: 1.25rem; font-weight: 600; }
+.hero-link a { color: #fff; }
 .hero :focus-visible { outline-color: #fff; }
 .sign { display: grid; gap: 0.15rem; background: var(--sign); color: var(--ink); text-decoration: none; padding: 1.6rem 1.75rem; border-radius: 18px; box-shadow: inset 0 0 0 6px var(--sign), inset 0 0 0 9px var(--ink); --car: var(--ink); --car-glass: var(--sign); --car-bg: var(--sign); --car-hub: var(--sign); }
 .sign-pct { font-size: clamp(2.8rem, 5.5vw, 4.25rem); font-weight: 850; line-height: 1; letter-spacing: -0.04em; }

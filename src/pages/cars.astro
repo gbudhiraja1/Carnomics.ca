@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Compare new cars and payments | Carnomics" description="Search, sort and compare new cars in Canada by price, rebate, finance payment, lease payment and residual value.">
+  <div class="wrap tool">
+    <h1>Compare cars and payments</h1>
+    <p id="live" class="muted" role="status"></p>
+    <form id="filters" class="tool-filters">
+      <label>Category<select name="category"><option value="">All</option></select></label>
+      <label>Make<select name="make"><option value="">All</option></select></label>
+      <label>Year<select name="year"><option value="0">All</option></select></label>
+      <label>Search<input name="q" placeholder="Model or trim" /></label>
+      <label>Region<select name="province"><option value="CAN">Canada-wide</option></select></label>
+      <label>Km per year<select name="km">{[12000, 16000, 20000, 24000].map((v) => <option value={v} selected={v === 20000}>{v.toLocaleString('en-CA')}</option>)}</select></label>
+      <label>Lease months<select name="lease_term">{[24, 36, 48, 60].map((v) => <option selected={v === 48}>{v}</option>)}</select></label>
+      <label>Finance months<select name="finance_term">{[36, 48, 60, 72, 84].map((v) => <option selected={v === 60}>{v}</option>)}</select></label>
+      <label>Sort by
+        <select name="sort">
+          <option value="price">Price</option>
+          <option value="lease">Lease payment</option>
+          <option value="finance">Finance payment</option>
+          <option value="rate">Finance rate</option>
+          <option value="rebate">Cash rebate</option>
+          <option value="residual">Residual value</option>
+          <option value="year">Year</option>
+        </select>
+      </label>
+      <label>Order<select name="desc"><option value="false">Low to high</option><option value="true">High to low</option></select></label>
+    </form>
+    <div id="compare"></div>
+    <div class="tool-table" role="region" aria-label="Cars" tabindex="0">
+      <table>
+        <thead><tr><th>Compare</th><th>Car</th><th>Category</th><th>MSRP</th><th>Cash rebate</th><th>Finance</th><th>Lease</th><th>Residual</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="tool-pages">
+      <button class="plain" type="button" id="prev" disabled>Previous</button>
+      <span id="page-note"></span>
+      <button class="plain" type="button" id="next" disabled>Next</button>
+    </div>
+    <p class="muted small">Payments are monthly estimates at full MSRP plus freight and fees, less the rebate, before sales tax. Residual is the share of MSRP the car is expected to be worth at lease end.</p>
+  </div>
+</Base>
+
+<style is:global>
+  .tool { padding-top: 2.25rem; }
+  .tool h1 { font-size: 2.2rem; }
+  .tool h2 { margin-top: 1.5rem; }
+  .tool-filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1rem; margin-block: 1.5rem; }
+  .tool-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 1rem; }
+  .tool table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .tool th, .tool td { padding: 0.6rem 0.75rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .tool tr:last-child > td { border-bottom: 0; }
+  .tool thead th { font-size: 0.875rem; background: var(--wash); }
+  .tool th:nth-child(-n+3), .tool td:nth-child(-n+3), .tool #compare th, .tool #compare td { text-align: left; }
+  .tool td.car-name, .tool #compare td { white-space: normal; min-width: 11rem; }
+  .tool td small { display: block; color: var(--muted); }
+  .tool input[type='checkbox'] { width: 1.25rem; min-height: 1.25rem; }
+  .tool-pages { display: flex; align-items: center; gap: 1rem; margin-block: 1rem; }
+  .tool-pages button:disabled { opacity: 0.4; cursor: default; }
+</style>
+
+<script>
+  // The data comes from the Carnomics app on Cloud Run; firebase.json sends /api there.
+  type Car = Record<string, any>;
+  const $ = (id: string) => document.getElementById(id)!;
+  const form = $('filters') as HTMLFormElement;
+  const prev = $('prev') as HTMLButtonElement;
+  const next = $('next') as HTMLButtonElement;
+  const picked = new Map<number, Car>();
+  let page = 1;
+  let version: number | null = null;
+  let request = 0;
+
+  const money = (v: number | null) => (v == null ? '–' : `$${Math.round(v).toLocaleString('en-CA')}`);
+  const pct = (v: number | null, digits = 2) => (v == null ? '–' : `${(v * 100).toFixed(digits)}%`);
+  const name = (c: Car) => `${c.year} ${c.make} ${c.model}`;
+  const detail = (c: Car) => [c.trim_name, c.option_code].filter(Boolean).join(' · ');
+
+  function el(tag: string, text?: string | null, className?: string) {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (className) e.className = className;
+    return e;
+  }
+
+  function twoLines(top: string, bottom: string, className?: string) {
+    const td = el('td', top, className);
+    td.append(el('small', bottom));
+    return td;
+  }
+
+  async function getJson(url: string) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`${url}: ${r.status}`);
+    return r.json();
+  }
+
+  async function loadFilters() {
+    const f = await getJson('/api/filters');
+    for (const [field, key] of [['category', 'categories'], ['make', 'makes'], ['year', 'years'], ['province', 'provinces']]) {
+      const select = form.elements.namedItem(field) as HTMLSelectElement;
+      const before = select.value;
+      while (select.options.length > 1) select.remove(1);
+      for (const x of f[key]) select.add(new Option(x, x));
+      select.value = before;
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    }
+  }
+
+  function row(c: Car) {
+    if (picked.has(c.vehicle_id)) picked.set(c.vehicle_id, c);
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = picked.has(c.vehicle_id);
+    box.disabled = !box.checked && picked.size >= 4;
+    box.setAttribute('aria-label', `Compare ${name(c)} ${detail(c)}`);
+    box.onchange = () => {
+      if (box.checked) picked.set(c.vehicle_id, c);
+      else picked.delete(c.vehicle_id);
+      showCompare();
+      for (const other of $('rows').querySelectorAll('input')) other.disabled = !other.checked && picked.size >= 4;
+    };
+    const first = el('td');
+    first.append(box);
+    const tr = el('tr');
+    tr.append(
+      first,
+      twoLines(name(c), detail(c), 'car-name'),
+      el('td', c.category),
+      el('td', money(c.msrp)),
+      el('td', money(c.cash_rebate)),
+      twoLines(money(c.finance_payment), pct(c.finance_rate)),
+      twoLines(money(c.lease_payment), pct(c.lease_rate)),
+      twoLines(pct(c.residual_pct, 0), c.residual_km ? `${c.residual_km.toLocaleString('en-CA')} km/yr` : ''),
+    );
+    return tr;
+  }
+
+  async function loadCars() {
+    const mine = ++request;
+    const params = new URLSearchParams(new FormData(form) as any);
+    params.set('page', String(page));
+    const d = await getJson(`/api/cars?${params}`);
+    if (mine !== request) return; // a newer search has started
+    $('rows').replaceChildren(...d.cars.map(row));
+    const last = Math.max(1, Math.ceil(d.total / 50));
+    $('page-note').textContent = `${d.total.toLocaleString('en-CA')} cars, page ${page} of ${last}`;
+    prev.disabled = page <= 1;
+    next.disabled = page >= last;
+    showCompare();
+  }
+
+  function showCompare() {
+    const cars = [...picked.values()];
+    if (!cars.length) return $('compare').replaceChildren();
+    const lines: [string, (c: Car) => string][] = [
+      ['Car', (c) => `${name(c)} ${detail(c)}`],
+      ['MSRP', (c) => money(c.msrp)],
+      ['Cash rebate', (c) => money(c.cash_rebate)],
+      ['Finance rate', (c) => pct(c.finance_rate)],
+      ['Finance payment', (c) => money(c.finance_payment)],
+      ['Lease rate', (c) => pct(c.lease_rate)],
+      ['Lease payment', (c) => money(c.lease_payment)],
+      ['Residual value', (c) => pct(c.residual_pct, 0)],
+      ['Offers end', (c) => c.offers_end ?? '–'],
+    ];
+    const table = el('table');
+    for (const [label, value] of lines) {
+      const tr = el('tr');
+      tr.append(el('th', label), ...cars.map((c) => el('td', value(c))));
+      table.append(tr);
+    }
+    const box = el('div', null, 'tool-table');
+    box.append(table);
+    $('compare').replaceChildren(el('h2', 'Your comparison'), box);
+  }
+
+  const failed = () => { $('live').textContent = 'The car data could not be loaded. Trying again shortly.'; };
+  const refresh = () => loadCars().catch(failed);
+
+  // Look for a new upload every few seconds, and reload everything when there is one.
+  async function check() {
+    if (document.hidden) return;
+    try {
+      const s = await getJson('/api/status');
+      if (s.version !== version) {
+        await loadFilters();
+        await loadCars();
+        version = s.version;
+      }
+      $('live').textContent = s.version ? `Data updated ${new Date(s.updated_at).toLocaleString('en-CA')}` : 'No car data has been added yet.';
+    } catch {
+      failed();
+    }
+  }
+
+  let timer: ReturnType<typeof setTimeout>;
+  form.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { page = 1; refresh(); }, 200);
+  });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  prev.onclick = () => { page--; refresh(); };
+  next.onclick = () => { page++; refresh(); };
+  document.addEventListener('visibilitychange', check);
+  check();
+  setInterval(check, 5000);
+</script>
