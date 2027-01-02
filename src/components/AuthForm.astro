@@ -1,0 +1,36 @@
+---
+// Log in, sign up and code entry. Used in the pop-up, on /login/ and /signup/, and for the admin login.
+interface Props { mode?: 'login' | 'signup'; admin?: boolean }
+const { mode = 'login', admin = false } = Astro.props;
+---
+<div class="auth" data-auth-form data-mode={mode} data-admin={admin ? '' : undefined} data-no-track>
+  <p class="auth-message" role="alert" hidden></p>
+  <form data-step="login" hidden={mode !== 'login'}>
+    <h2>{admin ? 'Admin log in' : 'Log in'}</h2>
+    <p class="muted">We will email you a code. There is no password.</p>
+    <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" /></label>
+    <button type="submit">Email me a code</button>
+    {!admin && <p>New to Carnomics? <button type="button" class="link" data-go="signup">Sign up</button></p>}
+  </form>
+  {!admin && (
+    <form data-step="signup" hidden={mode !== 'signup'}>
+      <h2>Sign up</h2>
+      <div class="auth-names">
+        <label>First name<input name="first" autocomplete="given-name" required maxlength="80" /></label>
+        <label>Last name<input name="last" autocomplete="family-name" required maxlength="80" /></label>
+      </div>
+      <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254" /></label>
+      <label>Phone number<input type="tel" name="phone" autocomplete="tel" required maxlength="25" placeholder="416 555 0123" /></label>
+      <label class="auth-agree"><input type="checkbox" name="agree" required /><span>I agree that Carnomics records what I do on the site while I am logged in, as described in the <a href="/privacy/" target="_blank">privacy page</a>.</span></label>
+      <button type="submit">Sign up</button>
+      <p>Already have an account? <button type="button" class="link" data-go="login">Log in</button></p>
+    </form>
+  )}
+  <form data-step="code" hidden>
+    <h2>Enter your code</h2>
+    <p class="muted">We sent a code to <b data-address></b>. It can take a minute, and may be in your spam folder.</p>
+    <label>Code<input name="code" inputmode="numeric" autocomplete="one-time-code" required pattern="[0-9 ]{6,10}" title="The digits from the email" maxlength="12" /></label>
+    <button type="submit">Continue</button>
+    <p><button type="button" class="link" data-resend>Send a new code</button> <button type="button" class="link" data-go="back">Use a different email</button></p>
+  </form>
+</div>

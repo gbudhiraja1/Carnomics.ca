@@ -4,7 +4,7 @@ import * as L from '../lib/deals.mjs';
 const { deal: d } = Astro.props;
 const pct = L.percentOff(d);
 ---
-<article class="card" data-last={L.lastDay(d)}>
+<article class="card" data-car={L.carInfo(d)} data-last={L.lastDay(d)}>
   <div class="card-art"><CarShape type={d.category} /></div>
   <div class="card-main">
     <h3><a href={`/deals/${d.id}/`}>{L.title(d)}</a></h3>

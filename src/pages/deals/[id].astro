@@ -15,7 +15,7 @@ const similar = deals.filter((o) => o.category === d.category && o.id !== d.id)
 const offer = pct ? `${L.money(d.cash)} off` : `${d.finance.rate}% financing for ${d.finance.months} months`;
 ---
 <Base title={`${name}: ${offer} | Carnomics`} description={`${offer} on a new ${name} in Canada. Terms, end date and sources.`}>
-  <article class="wrap detail">
+  <article class="wrap detail" data-car-page={L.carInfo(d)}>
     <p><a href="/deals/">All deals</a> / <a href={`/deals/?category=${d.category}`}>{L.CATEGORY_PLURAL[d.category]}</a></p>
     <p class="notice" data-ended-note={L.lastDay(d)} hidden>This offer has ended.</p>
     <div class="detail-grid">

@@ -5,6 +5,7 @@ import Base from '../layouts/Base.astro';
   <div class="wrap tool">
     <h1>Compare cars and payments</h1>
     <p id="live" class="muted" role="status"></p>
+    <div class="gate"><button type="button" class="link gate-note" data-no-track>Log in to filter, sort and compare</button><div class="gate-body" inert>
     <form id="filters" class="tool-filters">
       <label>Category<select name="category"><option value="">All</option></select></label>
       <label>Make<select name="make"><option value="">All</option></select></label>
@@ -27,6 +28,7 @@ import Base from '../layouts/Base.astro';
       </label>
       <label>Order<select name="desc"><option value="false">Low to high</option><option value="true">High to low</option></select></label>
     </form>
+    </div></div>
     <div id="compare"></div>
     <div class="tool-table" role="region" aria-label="Cars" tabindex="0">
       <table>
@@ -62,6 +64,9 @@ import Base from '../layouts/Base.astro';
 </style>
 
 <script>
+  import { loggedIn, requireLogin } from '../lib/account';
+  import { track, trackChoices } from '../lib/track';
+
   // The data comes from the Carnomics app on Cloud Run; firebase.json sends /api there.
   type Car = Record<string, any>;
   const $ = (id: string) => document.getElementById(id)!;
@@ -117,6 +122,14 @@ import Base from '../layouts/Base.astro';
     box.disabled = !box.checked && picked.size >= 4;
     box.setAttribute('aria-label', `Compare ${name(c)} ${detail(c)}`);
     box.onchange = () => {
+      if (!loggedIn()) {
+        box.checked = false;
+        requireLogin(() => box.click());
+        return;
+      }
+      track(box.checked ? 'compare_add' : 'compare_remove', {}, {
+        ref: String(c.vehicle_id), year: c.year, make: c.make, model: c.model, trim: detail(c), category: c.category ?? '', price: c.msrp,
+      });
       if (box.checked) picked.set(c.vehicle_id, c);
       else picked.delete(c.vehicle_id);
       showCompare();
@@ -202,6 +215,18 @@ import Base from '../layouts/Base.astro';
     timer = setTimeout(() => { page = 1; refresh(); }, 200);
   });
   form.addEventListener('submit', (e) => e.preventDefault());
+  const LOGGED: Record<string, string> = {
+    q: 'search', km: 'km_per_year', lease_term: 'lease_months', finance_term: 'finance_months', desc: 'order',
+  };
+  trackChoices(() => Object.fromEntries([...form.elements].map((el) => {
+    const field = el as HTMLSelectElement;
+    const text = field.selectedOptions?.[0].text ?? field.value;
+    return [LOGGED[field.name] ?? field.name, text === 'All' ? '' : text];
+  })));
+  form.addEventListener('change', (e) => {
+    const field = e.target as HTMLSelectElement;
+    track(['sort', 'desc'].includes(field.name) ? 'sort' : 'filter', { changed: field.closest('label')!.firstChild!.textContent!.trim() });
+  });
   prev.onclick = () => { page--; refresh(); };
   next.onclick = () => { page++; refresh(); };
   document.addEventListener('visibilitychange', check);

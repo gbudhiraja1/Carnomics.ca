@@ -19,6 +19,7 @@ const selects = [
     <h1>New car deals</h1>
     <details class="filters" open>
       <summary>Filters</summary>
+      <div class="gate"><button type="button" class="link gate-note" data-no-track>Log in to filter and sort</button><div class="gate-body" inert>
       <form id="filters">
         <label>Search<input type="search" name="q" placeholder="Make or model" autocomplete="off" /></label>
         {selects.map(([name, label, any, opts]) => (
@@ -28,18 +29,19 @@ const selects = [
         ))}
         <button type="reset" class="plain">Clear filters</button>
       </form>
+      </div></div>
     </details>
     <section aria-label="Results">
       <div class="head-row">
         <p id="count" aria-live="polite">{sorted.length} offers</p>
-        <label class="sort">Sort by
+        <div class="gate"><div class="gate-body" inert><label class="sort">Sort by
           <select id="sort" form="filters" name="sort">
             <option value="">Biggest % off</option>
             <option value="saving">Biggest $ off</option>
             <option value="low">Lowest price</option>
             <option value="ending">Ending soonest</option>
           </select>
-        </label>
+        </label></div></div>
       </div>
       <ul class="cards" id="cards">
         {sorted.map((d) => (
@@ -60,18 +62,23 @@ const selects = [
   </div>
   <script>
     import { today } from '../../lib/deals.mjs';
+    import { onLogin } from '../../lib/account';
+    import { track, trackChoices } from '../../lib/track';
     const form = document.querySelector<HTMLFormElement>('#filters')!;
     const list = document.querySelector<HTMLElement>('#cards')!;
     const items = [...list.children] as HTMLElement[];
     const day = today();
     const params = new URLSearchParams(location.search);
-    for (const [k, v] of params) {
-      const field = form.elements.namedItem(k) as HTMLSelectElement | null;
-      if (field) {
-        field.value = v;
+    // Links to a category, a price range or an offer type work for everyone. The rest needs a login.
+    function useLink(names: string[]) {
+      for (const name of names) {
+        const field = form.elements.namedItem(name) as HTMLSelectElement;
+        if (!params.has(name)) continue;
+        field.value = params.get(name)!;
         if (field.selectedIndex === -1) field.value = '';
       }
     }
+    useLink(['category', 'price', 'type']);
     if (matchMedia('(max-width: 800px)').matches) document.querySelector('details.filters')!.removeAttribute('open');
 
     function apply() {
@@ -105,5 +112,25 @@ const selects = [
     form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
     form.addEventListener('reset', () => setTimeout(apply));
     apply();
+    let linkUsed = false;
+    onLogin(() => {
+      if (linkUsed) return;
+      linkUsed = true;
+      useLink(['q', 'make', 'fuel', 'province', 'sort']);
+      apply();
+    });
+
+    const LOGGED: Record<string, string> = { q: 'search', price: 'budget', type: 'offer_type' };
+    trackChoices(() => Object.fromEntries([...form.elements].flatMap((el) => {
+      const field = el as HTMLSelectElement;
+      if (!field.name || !field.value) return [];
+      return [[LOGGED[field.name] ?? field.name, field.selectedOptions?.[0].text ?? field.value]];
+    })));
+    const changed = (e: Event) => {
+      const field = e.target as HTMLSelectElement;
+      track(field.name === 'sort' ? 'sort' : 'filter', { changed: field.closest('label')!.firstChild!.textContent!.trim() });
+    };
+    form.addEventListener('change', changed);
+    document.querySelector('#sort')!.addEventListener('change', changed);
   </script>
 </Base>

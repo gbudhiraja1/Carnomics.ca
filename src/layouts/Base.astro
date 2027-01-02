@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/overpass';
 import '../styles/site.css';
+import AuthForm from '../components/AuthForm.astro';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 const path = Astro.url.pathname;
@@ -28,16 +29,26 @@ const nav = [['/deals/', 'All deals'], ['/cars/', 'Compare cars'], ['/#month', '
         <nav aria-label="Main">
           {nav.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
         </nav>
+        <div class="account" data-no-track>
+          <span data-when="out"><a href="/login/" data-auth="login">Log in</a> <a class="button" href="/signup/" data-auth="signup">Sign up</a></span>
+          <span data-when="in"><span data-hello></span> <a href="/admin/" data-admin-link hidden>Admin</a> <button type="button" class="link" data-log-out>Log out</button></span>
+        </div>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-foot">
       <div class="wrap">
         <p>Carnomics lists published offers on new cars in Canada. We do not sell cars. Offers change without notice, so confirm the price, the terms and your eligibility with a dealer before you buy.</p>
-        <p><a href="/deals/">All deals</a> <a href="/cars/">Compare cars</a> <a href="/about/">How we compare</a></p>
+        <p><a href="/deals/">All deals</a> <a href="/cars/">Compare cars</a> <a href="/about/">How we compare</a> <a href="/privacy/">Privacy</a></p>
       </div>
     </footer>
+    <dialog class="popup" id="auth-popup" aria-label="Log in or sign up" data-no-track>
+      <button type="button" class="link popup-close" data-close>Close</button>
+      <p class="popup-why" data-why hidden>Please log in to filter, sort and compare cars. It is free.</p>
+      <AuthForm />
+    </dialog>
     <script>
+      import '../lib/site-account';
       import { today } from '../lib/deals.mjs';
       // Pages are built ahead of time, so ended offers are removed when the page opens.
       const day = today();
