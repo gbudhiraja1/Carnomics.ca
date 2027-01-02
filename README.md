@@ -93,7 +93,7 @@ Do these before publishing, because visitors cannot filter, sort or compare unti
 
       | Setting | Value |
       |---|---|
-      | Sender email | `no-reply@carnomics.ca` |
+      | Sender email | `info@carnomics.ca` |
       | Sender name | `Carnomics` |
       | Host | `smtp.zeptomail.com`, or the host shown in ZeptoMail if it is different |
       | Port | `587` |
