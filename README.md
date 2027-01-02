@@ -112,4 +112,6 @@ https://carnomics.ca is served by Firebase Hosting in the Google Cloud project `
 rm -rf carnomics-site && git clone --depth 1 https://github.com/gbudhiraja1/carnomics.ca carnomics-site && bash carnomics-site/publish.sh
 ```
 
+To try a branch at a temporary test address first, add `--branch <name>` to the `git clone` command and `preview` after `publish.sh`. The test address uses the live database.
+
 Pushing to `main` also builds a copy on GitHub Pages (`.github/workflows/deploy.yml`), but the domain no longer points there, so a push alone does not change carnomics.ca.
