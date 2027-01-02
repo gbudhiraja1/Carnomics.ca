@@ -84,7 +84,21 @@ Do these before publishing, because visitors cannot filter, sort or compare unti
    )
    insert into carnomics.admins (person_id, role_code) select person_id, 'main_admin' from p;
    ```
-3. Set up an email service, because Supabase's own one only writes to members of the Supabase team. [Brevo](https://www.brevo.com) sends 300 emails a day for free. Verify `carnomics.ca` there by adding its DNS records, then enter its SMTP details in Supabase under Authentication > Emails > SMTP Settings. Use a sender such as `no-reply@carnomics.ca`.
+3. Set up [ZeptoMail](https://www.zoho.com/zeptomail/), Zoho's service for login codes. Supabase's own email service only writes to members of the Supabase team, and Zoho Mail [does not allow automated email](https://www.zoho.com/mail/help/usage-policy.html).
+   1. Log in to ZeptoMail with the Zoho account and add the domain `carnomics.ca`. This is needed even if the domain is already used in Zoho Mail.
+   2. ZeptoMail shows a DKIM (TXT) record and a CNAME record. Add both where the domain's DNS is managed, then click Verify. It can take up to 48 hours.
+   3. Fill in the Customer Validation form. Until Zoho approves the account, which takes about 2 business days, it sends at most 100 emails a day.
+   4. Open the Agent, then SMTP/API > SMTP, and keep that page open for the password.
+   5. In Supabase under Authentication > Emails > SMTP Settings, turn on custom SMTP and enter:
+
+      | Setting | Value |
+      |---|---|
+      | Sender email | `no-reply@carnomics.ca` |
+      | Sender name | `Carnomics` |
+      | Host | `smtp.zeptomail.com`, or the host shown in ZeptoMail if it is different |
+      | Port | `587` |
+      | Username | `emailapikey` |
+      | Password | The password shown in ZeptoMail. Never put it in this repository. |
 4. In Supabase under Authentication > Emails > Templates, set both **Confirm sign up** and **Magic link or OTP** to the contents of `supabase/templates/code.html`, with the subject `Your Carnomics code`.
 5. In Supabase under Authentication > Sign In / Providers, keep **Confirm email** on.
 
