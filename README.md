@@ -37,11 +37,11 @@ Do not add an offer without a source. Offers disappear from the site after `expi
 
 ## Accounts, activity and the admin section
 
-Visitors can browse without an account. Filtering, sorting, searching and comparing open a login pop-up. Logging in uses a code sent by email, with no password. The lock works in the browser: the car data itself (`/api/cars`) is public.
+Visitors can browse without an account. Filtering, sorting, searching and comparing open a login pop-up. Signing up sends one code by email, and then the visitor creates a password. After that they log in with their email address and password. A new code is sent only to reset a forgotten password. The lock works in the browser: the car data itself (`/api/cars`) is public.
 
-Accounts live in the Supabase project `carnomics`, in the schema `carnomics`. The site can only reach them through the functions at the end of `supabase/migrations/20270102050000_accounts_and_activity.sql`, which check who is calling. The car tables in `public` are separate.
+Accounts live in the Supabase project `carnomics`, in the schema `carnomics`. The site can only reach them through functions in `supabase/migrations/`, which check who is calling. The car tables in `public` are separate.
 
-`/admin/` is the admin section. It has no sign up: the main admin creates sub admins there and chooses what each one can do.
+`/admin/` is the admin section. It has no sign up: the main admin creates sub admins there and chooses what each one can do. Admins create their password through **First time here, or forgot your password?**
 
 ### Data model
 
@@ -74,7 +74,7 @@ erDiagram
 
 Do these before publishing, because visitors cannot filter, sort or compare until logins work.
 
-1. Apply the migration to the Supabase project.
+1. Apply the files in `supabase/migrations/` to the Supabase project, in order.
 2. Add the main admin in the Supabase SQL editor, with the real name and a lower-case email address:
 
    ```sql
@@ -100,7 +100,7 @@ Do these before publishing, because visitors cannot filter, sort or compare unti
       | Username | `emailapikey` |
       | Password | The password shown on Zoho's SMTP tab. If logins fail with error 535, select and copy it by hand, because Zoho's copy button may not work. Never put it in this repository. |
 4. In Supabase under Authentication > Emails > Templates, set both **Confirm sign up** and **Magic link or OTP** to the contents of `supabase/templates/code.html`, with the subject `Your Carnomics code`.
-5. In Supabase under Authentication > Rate Limits, raise the limit of 30 emails an hour. Every sign up and login uses one.
+5. In Supabase under Authentication > Rate Limits, raise the limit of 30 emails an hour. Every sign up and password reset uses one.
 6. In Supabase under Authentication > Sign In / Providers, keep **Confirm email** on.
 
 To run the site against another Supabase project, set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` (the publishable key) when building.

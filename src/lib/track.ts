@@ -1,5 +1,5 @@
 // Records what logged-in users do, for the admin section. Nothing is recorded for visitors who are not logged in.
-import { currentUser, ready } from './account';
+import { currentUser, loggedIn, ready } from './account';
 import { send } from './backend';
 
 type Choices = Record<string, string | undefined>;
@@ -15,7 +15,7 @@ export const trackChoices = (fn: () => Choices) => { choices = fn; };
 
 let known = false; // whether it is settled who is logged in
 ready.then(() => { known = true; });
-const isUser = () => currentUser()?.user_status === 'active';
+const isUser = () => loggedIn() && currentUser()!.user_status === 'active';
 
 export function track(type: string, attributes: Choices = {}, car?: Car) {
   if (known && !isUser()) return;

@@ -1,4 +1,4 @@
-// Talks to Supabase: sign-in codes, and the database functions in supabase/migrations.
+// Talks to Supabase: passwords, emailed codes, and the database functions in supabase/migrations.
 import { AuthClient } from '@supabase/auth-js';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL ?? 'https://icbqcswkiyqpqyatqdxa.supabase.co';
@@ -16,7 +16,7 @@ auth.onAuthStateChange((_event, session) => { token = session?.access_token; });
 export type Admin = { role: 'main_admin' | 'sub_admin'; permissions: string[] };
 export type Me = {
   person_id: number; first_name: string; last_name: string; email: string;
-  user_status: 'active' | 'suspended' | null; admin: Admin | null;
+  has_password: boolean; user_status: 'active' | 'suspended' | null; admin: Admin | null;
 };
 
 export const hasSession = async () => Boolean((await auth.getSession()).data.session);
@@ -39,6 +39,24 @@ function post(name: string, args: object, bearer?: string, keepalive = false) {
     method: 'POST', keepalive, body: JSON.stringify(args),
     headers: { apikey: key, 'Content-Type': 'application/json', ...(bearer && { Authorization: `Bearer ${bearer}` }) },
   });
+}
+
+export async function logIn(email: string, password: string) {
+  const { error } = await auth.signInWithPassword({ email, password });
+  if (!error) return;
+  if (error.code === 'invalid_credentials' || error.code === 'email_not_confirmed') throw new Error('The email address or password is wrong.');
+  if (error.status === 429) throw new Error('Too many tries. Wait a few minutes, then try again.');
+  throw new Error('Could not log in. Try again in a few minutes.');
+}
+
+/** Saves a new password. Works only after entering an emailed code. */
+export async function savePassword(password: string) {
+  const { error } = await auth.updateUser({ password });
+  // Choosing the old password again is fine.
+  if (error && error.code !== 'same_password') {
+    throw new Error(error.code === 'weak_password' ? 'That password is too easy to guess. Choose a longer one.' : 'The password could not be saved. Try again.');
+  }
+  await rpc('password_saved');
 }
 
 export class NoAccount extends Error {}

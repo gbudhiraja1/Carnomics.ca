@@ -274,10 +274,15 @@ async function loadAdmin() {
 
 $('#log-out').addEventListener('click', async () => { await signOut(); sessionStorage.clear(); location.reload(); });
 
-startAuthForm($('#login [data-auth-form]'), { load: loadAdmin, done: openPanel });
+const loginForm = startAuthForm($('#login [data-auth-form]'), { load: loadAdmin, done: openPanel });
 if (await hasSession()) {
   try {
-    openPanel(await loadAdmin());
+    const me = await loadAdmin();
+    if (me.has_password) openPanel(me);
+    else {
+      $('#login').hidden = false;
+      loginForm.askPassword(me);
+    }
   } catch {
     $('#login').hidden = false;
   }

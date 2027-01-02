@@ -8,7 +8,7 @@ let afterLogin: (() => void) | undefined;
 export const currentUser = () => me;
 
 /** Sub admins and the main admin can use the site's features without a separate user account. */
-const canUse = (m: Me | null) => Boolean(m && (m.user_status === 'active' || (m.admin && !m.user_status)));
+const canUse = (m: Me | null) => Boolean(m?.has_password && (m.user_status === 'active' || (m.admin && !m.user_status)));
 
 export const loggedIn = () => canUse(me);
 

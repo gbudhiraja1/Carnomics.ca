@@ -1,5 +1,5 @@
 // Account menu, login pop-up and locked features on every public page.
-import { currentUser, finishLogin, forgetAction, loadMe, loggedIn, logOut, requireLogin } from './account';
+import { currentUser, finishLogin, forgetAction, loadMe, loggedIn, logOut, ready, requireLogin } from './account';
 import { startAuthForm } from './auth-form';
 import { endVisit, startTracking, track } from './track';
 
@@ -25,6 +25,14 @@ document.addEventListener('open-auth', (e) => {
 });
 popup.querySelector('[data-close]')!.addEventListener('click', () => { forgetAction(); popup.close(); });
 popup.addEventListener('cancel', forgetAction);
+// Leaving before choosing a password ends the session. "Forgot your password?" picks it up again.
+popup.addEventListener('close', () => { if (currentUser() && !loggedIn()) logOut(); });
+ready.then(() => {
+  const me = currentUser();
+  if (!me || me.has_password) return;
+  open('login');
+  popupForm.askPassword(me);
+});
 
 // On /login/ and /signup/ the form is on the page itself.
 const pageForm = document.querySelector<HTMLElement>('main [data-auth-form]');
