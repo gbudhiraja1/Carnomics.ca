@@ -95,12 +95,13 @@ Do these before publishing, because visitors cannot filter, sort or compare unti
       |---|---|
       | Sender email | `info@carnomics.ca` |
       | Sender name | `Carnomics` |
-      | Host | The host shown on Zoho's SMTP tab. Zoho documents `smtp.zeptomail.com`, but does not say whether Canadian accounts use another one. |
+      | Host | `smtp.zeptomail.ca` |
       | Port | `587` |
-      | Username | The username shown there, normally `emailapikey` |
-      | Password | The password shown there. Never put it in this repository. |
+      | Username | `emailapikey` |
+      | Password | The password shown on Zoho's SMTP tab. If logins fail with error 535, select and copy it by hand, because Zoho's copy button may not work. Never put it in this repository. |
 4. In Supabase under Authentication > Emails > Templates, set both **Confirm sign up** and **Magic link or OTP** to the contents of `supabase/templates/code.html`, with the subject `Your Carnomics code`.
-5. In Supabase under Authentication > Sign In / Providers, keep **Confirm email** on.
+5. In Supabase under Authentication > Rate Limits, raise the limit of 30 emails an hour. Every sign up and login uses one.
+6. In Supabase under Authentication > Sign In / Providers, keep **Confirm email** on.
 
 To run the site against another Supabase project, set `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` (the publishable key) when building.
 
