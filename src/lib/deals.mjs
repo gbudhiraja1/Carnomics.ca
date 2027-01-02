@@ -42,6 +42,11 @@ export function lastDay(d) {
   return `${d.month}-${new Date(Date.UTC(y, m, 0)).getUTCDate()}`;
 }
 
+/** What the activity log stores about a deal. The price is the one shown, after the discount. */
+export const carInfo = (d) => JSON.stringify({
+  ref: d.id, year: d.year, make: d.make, model: d.model, trim: d.trim ?? '', category: d.category, price: netPrice(d),
+});
+
 /** Today's date in Toronto as YYYY-MM-DD. */
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit',

@@ -16,7 +16,7 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
     <div class="wrap hero-grid">
       <div>
         <h1>Find the new cars with the biggest discounts in Canada</h1>
-        <form class="search" action="/deals/" method="get">
+        <form class="search" id="home-search" action="/deals/" method="get">
           <label>Category
             <select name="category"><option value="">Any category</option>{L.CATEGORIES.map((c) => <option value={c}>{L.CATEGORY_PLURAL[c]}</option>)}</select>
           </label>
@@ -33,7 +33,7 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
       <ul class="signs" data-show="1">
         {cash.map((d, i) => (
           <li data-last={L.lastDay(d)} hidden={i > 0}>
-            <a class="sign" href={`/deals/${d.id}/`}>
+            <a class="sign" data-car={L.carInfo(d)} href={`/deals/${d.id}/`}>
               <span class="sign-pct">{Math.round(L.percentOff(d))}% off</span>
               <CarShape type={d.category} />
               <span class="sign-name">{L.title(d)} {d.trim}</span>
@@ -52,7 +52,7 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
       <h2 id="cat-h">Browse by category</h2>
       <ul class="cats">
         {L.CATEGORIES.map((c) => (
-          <li><a href={`/deals/?category=${c}`}><CarShape type={c} /><b>{L.CATEGORY_PLURAL[c]}</b><span class="muted small">{count((d) => d.category === c)} {count((d) => d.category === c) === 1 ? 'offer' : 'offers'}</span></a></li>
+          <li><a href={`/deals/?category=${c}`} data-choice={JSON.stringify({ category: L.CATEGORY_PLURAL[c], clicked: L.CATEGORY_PLURAL[c] })}><CarShape type={c} /><b>{L.CATEGORY_PLURAL[c]}</b><span class="muted small">{count((d) => d.category === c)} {count((d) => d.category === c) === 1 ? 'offer' : 'offers'}</span></a></li>
         ))}
       </ul>
     </section>
@@ -61,7 +61,7 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
       <h2 id="price-h">Browse by price after discount</h2>
       <ul class="bands">
         {L.PRICE_BANDS.map((b) => (
-          <li><a href={`/deals/?price=${b.id}`}><b>{b.label}</b><span class="muted small">{count((d) => L.priceBand(d) === b.id)} offers</span></a></li>
+          <li><a href={`/deals/?price=${b.id}`} data-choice={JSON.stringify({ budget: b.label, clicked: b.label })}><b>{b.label}</b><span class="muted small">{count((d) => L.priceBand(d) === b.id)} offers</span></a></li>
         ))}
       </ul>
     </section>
@@ -77,7 +77,7 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
           const pct = L.percentOff(d);
           return (
             <li data-last={L.lastDay(d)} hidden={i >= 10}>
-              <a href={`/deals/${d.id}/`}>
+              <a href={`/deals/${d.id}/`} data-car={L.carInfo(d)}>
                 <span class="board-name"><b>{L.title(d)}</b> <span class="muted">{d.trim}</span></span>
                 <span class="board-pct">{Math.round(pct)}% off</span>
                 <span class="bar" aria-hidden="true"><i style={`width:${100 - pct}%`}></i><u></u></span>
@@ -99,7 +99,7 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
       <ul class="rates" data-show="8">
         {zero.map((d, i) => (
           <li data-last={L.lastDay(d)} hidden={i >= 8}>
-            <a href={`/deals/${d.id}/`}>
+            <a href={`/deals/${d.id}/`} data-car={L.carInfo(d)}>
               <CarShape type={d.category} />
               <span><b>{L.title(d)}</b><br /><span class="muted">{d.trim ? `${d.trim}, ` : ''}from {L.money(d.price)}</span></span>
               <span class="term">{d.finance.months} months</span>
@@ -111,3 +111,18 @@ const lastEnd = deals.map(L.lastDay).sort().at(-1);
     </section>
   </div>
 </Base>
+
+<script>
+  import { loggedIn, requireLogin } from '../lib/account';
+  import { track } from '../lib/track';
+  const form = document.querySelector<HTMLFormElement>('#home-search')!;
+  const chosen = (name: string) => {
+    const select = form.elements.namedItem(name) as HTMLSelectElement;
+    return select.value && select.selectedOptions[0].text;
+  };
+  form.addEventListener('submit', (e) => {
+    if (loggedIn()) return track('filter', { category: chosen('category'), make: chosen('make'), budget: chosen('price'), changed: 'Home page search' });
+    e.preventDefault();
+    requireLogin(() => form.requestSubmit());
+  });
+</script>

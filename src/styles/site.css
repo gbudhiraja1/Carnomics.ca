@@ -158,3 +158,37 @@ section[aria-labelledby] { margin-top: 3.5rem; }
   .card-art { padding: 0.5rem; }
   .card-price { grid-column: 2; text-align: left; }
 }
+
+.link { min-height: 0; padding: 0; border-radius: 3px; background: none; color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+.link:hover { background: none; text-decoration-thickness: 2px; }
+.link:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+button:disabled { cursor: default; }
+button:not(.link):disabled { opacity: 0.5; }
+
+.account { min-height: 2.5rem; display: flex; align-items: center; }
+.account span { display: inline-flex; align-items: center; gap: 1rem; white-space: nowrap; }
+.account .button { background: var(--sign); color: var(--ink); font-weight: 750; text-decoration: none; padding: 0.5rem 1.1rem 0.4rem; border-radius: 6px; }
+.account .button:hover { background: #ffd84f; }
+html:not([data-account='out']) [data-when='out'], html:not([data-account='in']) [data-when='in'] { display: none; }
+
+.gate { cursor: pointer; }
+html[data-account='in'] .gate { cursor: auto; }
+.gate-note { margin-bottom: 0.9rem; text-align: left; }
+html:not([data-account='out']) .gate-note { display: none; }
+html[data-account='out'] .gate-body { opacity: 0.6; }
+
+.popup { width: min(100% - 2rem, 29rem); max-height: calc(100dvh - 2rem); border: 0; border-radius: 12px; padding: 1.75rem; color: var(--ink); box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3); }
+.popup::backdrop { background: rgb(22 25 29 / 0.6); }
+.popup-close { float: right; }
+.popup-why { margin-bottom: 1.25rem; padding-right: 4rem; font-weight: 600; }
+.auth { display: grid; gap: 1rem; }
+.auth form { display: grid; gap: 1rem; }
+.auth form > button { justify-self: start; }
+.auth-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.auth-agree { grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; align-items: start; font-weight: 450; }
+.auth-agree input { width: 1.25rem; min-height: 1.25rem; margin: 0; }
+.auth-message { padding: 0.7rem 0.9rem; border-left: 4px solid var(--sign); background: var(--wash); font-weight: 600; }
+.auth [data-step='code'] p:last-child { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.auth-page { padding-top: 2.5rem; max-width: 29rem; display: grid; gap: 1.75rem; }
+.auth-page .auth h2 { font-size: 2.2rem; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

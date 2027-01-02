@@ -1,0 +1,127 @@
+---
+import '@fontsource-variable/overpass';
+import '../../styles/site.css';
+import AuthForm from '../../components/AuthForm.astro';
+const PERMISSIONS = [
+  ['view_users', 'See users'], ['manage_users', 'See, suspend and delete users'],
+  ['view_activity', 'See user activity'], ['export_activity', 'Export activity to CSV'],
+];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin | Carnomics</title>
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+  </head>
+  <body>
+    <header class="site-head">
+      <div class="wrap">
+        <a class="logo" href="/"><img src="/logo.webp" alt="Carnomics.ca" width="640" height="228" /></a>
+        <div class="admin-me" id="who" hidden><span></span> <button type="button" class="link" id="log-out">Log out</button></div>
+      </div>
+    </header>
+    <main class="wrap admin">
+      <h1>Admin</h1>
+      <div id="login" class="admin-login" hidden><AuthForm admin /></div>
+      <div id="panel" hidden>
+        <nav class="tabs" aria-label="Admin sections">
+          <button type="button" class="link" data-tab="users">Users</button>
+          <button type="button" class="link" data-tab="activity">User activity</button>
+          <button type="button" class="link" data-tab="admins">Admins</button>
+        </nav>
+        <p id="message" class="auth-message" role="alert" hidden></p>
+
+        <section data-panel="users" hidden>
+          <form id="user-search" class="admin-bar">
+            <label>Search users<input type="search" name="search" placeholder="Name, email or phone" /></label>
+            <button type="submit" class="plain">Search</button>
+          </form>
+          <p class="muted" id="user-count" role="status"></p>
+          <div class="admin-table" role="region" aria-label="Users" tabindex="0"><table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last active</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="user-rows"></tbody>
+          </table></div>
+          <div class="admin-pages"><button type="button" class="plain" id="user-prev">Previous</button><button type="button" class="plain" id="user-next">Next</button></div>
+        </section>
+
+        <section data-panel="activity" hidden>
+          <form id="dates" class="admin-bar">
+            <label>From<input type="date" name="from" required /></label>
+            <label>To<input type="date" name="to" required /></label>
+            <button type="submit" class="plain" data-needs="view_activity">Show</button>
+            <button type="button" id="export" data-needs="export_activity">Export CSV</button>
+          </form>
+          <p id="one-user" hidden>Only <b></b>. <button type="button" class="link">Show everyone</button></p>
+          <p class="muted" id="activity-note" role="status"></p>
+          <div data-needs="view_activity">
+            <div class="admin-table" role="region" aria-label="User activity" tabindex="0"><table>
+              <thead><tr><th>Time (Toronto)</th><th>User</th><th>Action</th><th>Car</th><th>Choices</th><th>Page</th><th>Device</th></tr></thead>
+              <tbody id="activity-rows"></tbody>
+            </table></div>
+            <div class="admin-pages"><button type="button" class="plain" id="activity-more" hidden>Show older activity</button></div>
+          </div>
+        </section>
+
+        <section data-panel="admins" hidden>
+          <ul id="admin-list" class="admin-list"></ul>
+          <form id="new-admin" class="admin-new">
+            <h2>Create a sub admin</h2>
+            <p class="muted">On their first visit to this page they choose <b>First time here</b>, enter the code we email them and create a password.</p>
+            <div class="auth-names">
+              <label>First name<input name="first" required maxlength="80" /></label>
+              <label>Last name<input name="last" required maxlength="80" /></label>
+            </div>
+            <label>Email address<input type="email" name="email" required maxlength="254" /></label>
+            <fieldset><legend>This sub admin can</legend>
+              {PERMISSIONS.map(([code, label]) => <label class="tick"><input type="checkbox" name="permission" value={code} />{label}</label>)}
+            </fieldset>
+            <button type="submit">Create sub admin</button>
+          </form>
+        </section>
+      </div>
+    </main>
+    <dialog class="popup" id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog" class="auth">
+        <h2 id="confirm-title"></h2>
+        <p></p>
+        <div class="admin-pages"><button value="yes"></button><button value="no" class="plain" autofocus>Cancel</button></div>
+      </form>
+    </dialog>
+    <script>
+      import '../../lib/admin';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .admin { padding-top: 2rem; padding-bottom: 4rem; }
+  .admin > h1 { font-size: 2.2rem; }
+  .admin-login { max-width: 29rem; margin-top: 1.5rem; }
+  .admin-me { display: flex; gap: 1rem; }
+  .admin .tabs { display: flex; gap: 1.75rem; margin-block: 1.25rem 1.75rem; border-bottom: 1px solid var(--line); }
+  .admin .tabs button { padding-block: 0.6rem 0.5rem; border-radius: 0; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
+  .admin .tabs button[aria-current] { border-color: var(--sign); font-weight: 750; }
+  #message { margin-bottom: 1.25rem; }
+  .admin-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+  .admin-bar input[type='search'] { width: min(20rem, 80vw); }
+  .admin-table { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 0.75rem; }
+  .admin-table table { border-collapse: collapse; width: 100%; font-size: 0.925rem; font-variant-numeric: tabular-nums; }
+  .admin-table th, .admin-table td { padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .admin-table thead th { background: var(--wash); white-space: nowrap; }
+  .admin-table tr:last-child > td { border-bottom: 0; }
+  .admin-table small { display: block; color: var(--muted); }
+  .admin-table .nowrap { white-space: nowrap; }
+  .admin-actions { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+  .admin-pages { display: flex; gap: 1rem; margin-top: 1rem; }
+  .admin-list { display: grid; gap: 1rem; }
+  .admin-list > li { border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem 1.25rem; display: grid; gap: 0.8rem; }
+  .admin-new { display: grid; gap: 1rem; max-width: 34rem; margin-top: 2.5rem; }
+  .admin-new > button { justify-self: start; }
+  .admin fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .admin legend { font-weight: 600; font-size: 0.9rem; padding: 0; margin-bottom: 0.4rem; }
+  .admin .tick { display: flex; align-items: center; gap: 0.5rem; font-weight: 450; }
+  .admin .tick input { width: 1.25rem; min-height: 1.25rem; margin: 0; }
+</style>
